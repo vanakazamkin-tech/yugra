@@ -47,8 +47,9 @@ function normalizeText(value) {
   return String(value ?? '').toLocaleLowerCase('ru-RU').replace(/ё/g, 'е').trim();
 }
 
-function metricSummary(rows, code, municipalityId, municipalityCount) {
-  const items = rows.filter((item) => item.code === code);
+function metricSummary(rows, code, municipalityId, municipalityCount, selectedYear) {
+  const items = rows.filter((item) => item.code === code
+    && (selectedYear === 'all' || item.year === Number(selectedYear)));
   if (!items.length) return null;
 
   if (municipalityId !== 'all') {
@@ -145,7 +146,7 @@ export default function DemographyWorkspace({ indicators = [], municipalities = 
     { code: '8112003', label: 'Родившиеся', hint: 'Число рождений за год' },
     { code: '8112001', label: 'Умершие', hint: 'Число умерших за год' },
     { code: '8112023', label: 'Миграционный прирост / убыль', hint: 'Прибывшие минус выбывшие' },
-  ].map((item) => ({ ...item, summary: metricSummary(municipalRows, item.code, municipalityId, municipalityCount) }));
+  ].map((item) => ({ ...item, summary: metricSummary(municipalRows, item.code, municipalityId, municipalityCount, year) }));
 
   const matches = (row) => year === 'all' || row.year === Number(year);
   const balance = spoBalance(SPO_2024);
