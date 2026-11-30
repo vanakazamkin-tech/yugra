@@ -17,7 +17,7 @@ export default function DemographyWorkspace() {
     { year: 2024, label: 'Баланс поступления в СПО', value: number(balance), detail: '2024 · межрегиональный обмен', source: 'spo' },
   ].filter(matches);
 
-  return <section className="dg-workspace" aria-labelledby="dg-title">
+  return <section className="panel full-panel dg-workspace" aria-labelledby="dg-title">
     <header className="dg-header">
       <div><span className="eyebrow">ХМАО — ЮГРА · 2024–2026</span><h1 id="dg-title">Рождаемость и студенческая миграция</h1><p>Региональные данные, образовательные потоки и доступность статистики за каждый год.</p><span className="dg-muted">Срез исследования: {RESEARCH_DATE} года</span></div>
       <label className="dg-year">Период<select value={year} onChange={(event) => setYear(event.target.value)}><option value="all">2024–2026 · все годы</option>{[2024, 2025, 2026].map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
