@@ -1773,7 +1773,7 @@ export const InvestmentDetails = () => {
         </div>
 
         <main id="main-content" tabIndex={-1}>
-          {activeTab === 'demography' && <Suspense fallback={<section className="panel full-panel" role="status"><p>Загружаем демографические данные…</p></section>}><DemographyWorkspace /></Suspense>}
+          {activeTab === 'demography' && <Suspense fallback={<section className="panel full-panel" role="status"><p>Загружаем демографические данные…</p></section>}><DemographyWorkspace indicators={officialIndicators} municipalities={municipalities} sources={officialDataSources} /></Suspense>}
           {activeTab === 'catalog' && <>
             <section className="intro-panel panel">
               <div className="intro-top">
