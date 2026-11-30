@@ -4,6 +4,7 @@ import { UgraMap, UgraMapList } from './components/UgraMap';
 import { readPersistentCache, writePersistentCache } from './lib/persistentCache';
 const UnifiedRiskForecast = lazy(() => import('./components/UnifiedRiskForecast'));
 const Forecasting = lazy(() => import('./components/Forecasting'));
+const DemographyWorkspace = lazy(() => import('./components/DemographyWorkspace'));
 import { FALLBACK_DATA_SOURCES, DATA_CATEGORY_LABELS, DATA_STATUS_LABELS } from './lib/officialData';
 import { fetchSharedSnapshot } from './lib/sharedSnapshot';
 import RatingWorkspace from './components/RatingWorkspace';
@@ -1753,6 +1754,7 @@ export const InvestmentDetails = () => {
             <button type="button" aria-current={activeTab === 'reports' ? 'page' : undefined} className={activeTab === 'reports' ? 'nav-item active' : 'nav-item'} aria-controls="main-content" onClick={() => navigateToTab('reports')}><Icon name="file"/>Отчёты</button>
             
             <button type="button" aria-current={activeTab === 'data' ? 'page' : undefined} className={activeTab === 'data' ? 'nav-item active' : 'nav-item'} aria-controls="main-content" onClick={() => navigateToTab('data')}><Icon name="table"/>Данные</button>
+            <button type="button" aria-current={activeTab === 'demography' ? 'page' : undefined} className={activeTab === 'demography' ? 'nav-item active' : 'nav-item'} aria-controls="main-content" onClick={() => navigateToTab('demography')}><Icon name="people"/>Демография</button>
             <button type="button" aria-current={activeTab === 'about' ? 'page' : undefined} className={activeTab === 'about' ? 'nav-item active' : 'nav-item'} aria-controls="main-content" onClick={() => navigateToTab('about')}><Icon name="info"/>Концепция</button>
           </nav>
           <div className="header-motto"><span className="concept-corner">КОНЦЕПТ</span><span className="motto-mark"/>ЛЮДИ · ЗЕМЛЯ · ПРИРОДА</div>
@@ -1771,6 +1773,7 @@ export const InvestmentDetails = () => {
         </div>
 
         <main id="main-content" tabIndex={-1}>
+          {activeTab === 'demography' && <Suspense fallback={<section className="panel full-panel" role="status"><p>Загружаем демографические данные…</p></section>}><DemographyWorkspace /></Suspense>}
           {activeTab === 'catalog' && <>
             <section className="intro-panel panel">
               <div className="intro-top">
