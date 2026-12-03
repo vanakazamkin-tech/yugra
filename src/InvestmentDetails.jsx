@@ -4,11 +4,11 @@ import { UgraMap, UgraMapList } from './components/UgraMap';
 import { readPersistentCache, writePersistentCache } from './lib/persistentCache';
 const UnifiedRiskForecast = lazy(() => import('./components/UnifiedRiskForecast'));
 const Forecasting = lazy(() => import('./components/Forecasting'));
-const DemographyWorkspace = lazy(() => import('./components/DemographyWorkspace'));
 import { FALLBACK_DATA_SOURCES, DATA_CATEGORY_LABELS, DATA_STATUS_LABELS } from './lib/officialData';
 import { fetchSharedSnapshot } from './lib/sharedSnapshot';
 import RatingWorkspace from './components/RatingWorkspace';
 import ComparisonWorkspace from './components/ComparisonWorkspace';
+import { RegionalPopulationCatalog, RegionalEducationCatalog } from './components/RegionalSocialCatalogs';
 
 const Icon = ({ name, className = '' }) => {
   const paths = {
@@ -1754,7 +1754,6 @@ export const InvestmentDetails = () => {
             <button type="button" aria-current={activeTab === 'reports' ? 'page' : undefined} className={activeTab === 'reports' ? 'nav-item active' : 'nav-item'} aria-controls="main-content" onClick={() => navigateToTab('reports')}><Icon name="file"/>Отчёты</button>
             
             <button type="button" aria-current={activeTab === 'data' ? 'page' : undefined} className={activeTab === 'data' ? 'nav-item active' : 'nav-item'} aria-controls="main-content" onClick={() => navigateToTab('data')}><Icon name="table"/>Данные</button>
-            <button type="button" aria-current={activeTab === 'demography' ? 'page' : undefined} className={activeTab === 'demography' ? 'nav-item active' : 'nav-item'} aria-controls="main-content" onClick={() => navigateToTab('demography')}><Icon name="people"/>Демография</button>
             <button type="button" aria-current={activeTab === 'about' ? 'page' : undefined} className={activeTab === 'about' ? 'nav-item active' : 'nav-item'} aria-controls="main-content" onClick={() => navigateToTab('about')}><Icon name="info"/>Концепция</button>
           </nav>
           <div className="header-motto"><span className="concept-corner">КОНЦЕПТ</span><span className="motto-mark"/>ЛЮДИ · ЗЕМЛЯ · ПРИРОДА</div>
@@ -1773,7 +1772,6 @@ export const InvestmentDetails = () => {
         </div>
 
         <main id="main-content" tabIndex={-1}>
-          {activeTab === 'demography' && <Suspense fallback={<section className="panel full-panel" role="status"><p>Загружаем демографические данные…</p></section>}><DemographyWorkspace /></Suspense>}
           {activeTab === 'catalog' && <>
             <section className="intro-panel panel">
               <div className="intro-top">
@@ -2061,6 +2059,7 @@ export const InvestmentDetails = () => {
                 <div className="table-scroll official-trend-table-wrap" role="region" tabIndex={0} aria-label="Таблица данных. Используйте горизонтальную прокрутку для просмотра всех столбцов."><table className="ranking-table"><thead><tr><th scope="col">Город</th><th scope="col">Значение, тыс. чел.</th><th scope="col">Период</th><th scope="col">Географический уровень</th><th scope="col">Источник</th></tr></thead><tbody>{settlementPopulationTrend.rows.map((item)=><tr key={item.id}><td>{item.geographic_name || settlementPopulationTrend.name}</td><td className="score-cell">{formatNumber(item.numericValue,1)}</td><td>{formatReferencePeriod(item)}</td><td>Населённый пункт</td><td><a href={item.source_url} target="_blank" rel="noreferrer">Росстат ↗</a></td></tr>)}</tbody></table></div>
               </> : <div className="empty-state"><span>Для выбранного города пока доступно менее двух наблюдений</span><p>Выберите другой город. Значения населённого пункта не трактуются как данные всего муниципального района.</p></div>}
             </section>
+            <RegionalPopulationCatalog />
             <section className="population-trend-panel panel" aria-labelledby="economic-trend-title">
               <div className="section-heading"><div className="heading-label"><span className="heading-icon"><Icon name="chart"/></span><div><h2 id="economic-trend-title">Сопоставимая динамика экономики Сургута</h2><p>Одинаковые периоды за 2024–2026 годы · официальный муниципальный паспорт</p></div></div><div className="toolbar-actions"><span className="section-tag">{surgutComparableTrend.rows.length} НАБЛЮДЕНИЙ</span><button type="button" className="outline-button" onClick={downloadSurgutComparableTrendCsv} disabled={surgutComparableTrend.rows.length===0}><Icon name="download"/>CSV</button></div></div>
               <label className="official-trend-select"><span>Показатель и период сравнения</span><select value={selectedTrendSeries} onChange={(event)=>setSelectedTrendSeries(event.target.value)}>{OFFICIAL_TREND_SERIES.map((series)=><option value={series.code} key={series.code}>{series.title} — {series.periodLabel}</option>)}</select></label>
@@ -2325,6 +2324,7 @@ export const InvestmentDetails = () => {
               <p className="source-panel-note">О дошкольных учреждениях импортированы 17 из 18 строк, доступных в поисковом представлении актуального CSV. Реестр школ содержит 7 объектов по версии от 16.12.2024. Дата обновления паспорта набора не заменяет дату фактической версии файла.</p>
             </section>}
 
+            <RegionalEducationCatalog />
             <section className="data-register-panel panel" aria-labelledby="investment-projects-data-title">
               <div className="section-heading"><div className="heading-label"><span className="heading-icon"><Icon name="coins"/></span><div><h2 id="investment-projects-data-title">Инвестиционные проекты</h2><p>Реестр проектов, инвесторов, стадий реализации и планируемых результатов</p></div></div><span className="section-tag">{investmentProjects.length} ПРОЕКТОВ</span></div>
               {investmentProjects.length > 0 ? <div className="data-register-table-wrap"><table className="fuel-prices-table data-register-table">
