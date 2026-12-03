@@ -1,0 +1,54 @@
+.regional-social-panel { margin-bottom: 0; }
+.regional-social-panel .section-heading { align-items: center; }
+.regional-social-controls { display: flex; justify-content: flex-end; margin: 10px 0 12px; }
+.regional-social-controls .official-trend-select { width: min(100%, 260px); margin: 0; }
+.regional-social-context { display: grid; grid-template-columns: minmax(150px, .3fr) minmax(0, 1fr); gap: 12px; margin: 12px 0; padding: 12px 14px; border: 1px solid #e4dccd; border-left: 3px solid var(--ochre); border-radius: 7px; background: #faf7ef; }
+.regional-social-context strong { color: #6d604d; font-size: 10px; }
+.regional-social-context p { margin: 0; color: #788273; font-size: 10px; line-height: 1.65; }
+.regional-social-kpis { margin: 12px 0; }
+.regional-social-panel .ranking-table tbody td { white-space: normal; }
+.regional-social-panel .ranking-table a { display: inline-block; margin-top: 4px; color: var(--forest-2); font-size: 9px; font-weight: 800; text-decoration: none; }
+.regional-social-panel .ranking-table a:hover { text-decoration: underline; }
+.regional-social-muted { display: inline-block; margin-top: 4px; color: #96998c; font-size: 9px; }
+.regional-social-comparison { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr); align-items: center; gap: 20px; margin-top: 14px; padding: 14px; border: 1px solid #e4dccd; border-radius: 8px; background: #faf8f1; }
+.regional-social-comparison h3 { margin: 0 0 7px; color: #31543c; font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-weight: 600; }
+.regional-social-comparison p { margin: 0; color: #7d887b; font-size: 10px; line-height: 1.65; }
+.regional-social-bars { display: grid; gap: 11px; }
+.regional-social-bars > div { display: grid; grid-template-columns: 34px minmax(0, 1fr) 48px; align-items: center; gap: 9px; color: #788575; font-size: 9px; font-variant-numeric: tabular-nums; }
+.regional-social-bars i { display: block; height: 11px; border-radius: 99px; background: linear-gradient(90deg, #244e39, #80936d); }
+.regional-social-bars > div:last-child i { background: linear-gradient(90deg, #a17d4f, #d0b27e); }
+.regional-social-bars b { color: #31543c; font-size: 10px; text-align: right; }
+.regional-social-details { margin-top: 14px; padding: 12px 14px; border: 1px solid #e3dac8; border-radius: 7px; background: #f8f5ec; }
+.regional-social-details summary { cursor: pointer; color: #435d47; font-size: 10px; font-weight: 800; }
+.regional-social-details p { margin: 8px 0 5px; color: #7d887b; font-size: 10px; line-height: 1.65; }
+.regional-social-subheading { margin-top: 20px; }
+.regional-social-subheading h3 { margin: 0; color: var(--forest); font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 600; }
+.regional-social-subheading p { margin: 5px 0 0; color: #7f897c; font-size: 10px; line-height: 1.6; }
+.regional-social-balance { color: #8a6840 !important; }
+.regional-social-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.regional-social-flow > div { padding: 14px; border: 1px solid #e3dac8; border-radius: 8px; background: #faf8f1; }
+.regional-social-flow h4, .regional-social-destinations h4 { margin: 0 0 7px; color: #31543c; font-size: 11px; }
+.regional-social-flow strong { color: var(--forest); font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-variant-numeric: tabular-nums; }
+.regional-social-flow p { margin: 5px 0 0; color: #7d887b; font-size: 10px; line-height: 1.6; }
+.regional-social-destinations { margin-top: 14px; padding: 14px; border: 1px solid #e3dac8; border-radius: 8px; background: #fffdf8; }
+.regional-social-destinations-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.regional-social-destinations-heading span { color: #8b927f; font-size: 9px; }
+.regional-social-destination-list { display: grid; gap: 8px; }
+.regional-social-destination-list > div { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(80px, 1.2fr) 42px; align-items: center; gap: 10px; color: #657365; font-size: 9px; }
+.regional-social-destination-list > div > div { height: 8px; overflow: hidden; border-radius: 20px; background: #eeebdf; }
+.regional-social-destination-list i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #819a73, #2f6345); }
+.regional-social-destination-list strong { color: #415a45; text-align: right; font-variant-numeric: tabular-nums; }
+.regional-social-empty { margin: 12px 0; padding: 12px 14px; border: 1px solid #e4dccd; border-radius: 7px; color: #7c8678; background: #faf8f1; font-size: 10px; line-height: 1.65; }
+.regional-social-empty a { color: var(--forest-2); font-weight: 800; text-decoration: none; }
+@media (max-width: 760px) {
+  .regional-social-context { grid-template-columns: 1fr; gap: 5px; }
+  .regional-social-comparison { grid-template-columns: 1fr; }
+  .regional-social-flow { grid-template-columns: 1fr; }
+  .regional-social-destination-list > div { grid-template-columns: minmax(115px, 1fr) minmax(50px, .8fr) 38px; gap: 7px; }
+}
+@media (max-width: 480px) {
+  .regional-social-panel { padding: 14px; }
+  .regional-social-controls { justify-content: stretch; }
+  .regional-social-controls .official-trend-select { width: 100%; }
+  .regional-social-destinations-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+}

@@ -1,5 +1,5 @@
-// Standalone regional research snapshot. Deliberately excluded from municipal
-// indicators, rankings, forecasts and the shared database synchronization.
+// Regional social research snapshot used by the population and education catalogues.
+// Regional totals remain separate from municipal indicators and municipal rankings.
 export const RESEARCH_DATE = '25 ноября 2026';
 export const SOURCES = {
   births2024: { label: 'Региональная стратегия медицинской помощи, раздел III', url: 'https://base.garant.ru/412681287/daf75cc17d0d1b8b796480bc59f740b8/' },
